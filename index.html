@@ -6,14 +6,9 @@ select{max-width:100%}.steps,.keys{display:flex;flex-wrap:wrap;gap:7px}.keys{fon
 </style>
 <small>WoW Forever &nbsp; / &nbsp; 10 players &nbsp; / &nbsp; 13 Dec 2026</small>
 <h1>Barrow Deeps</h1><p><a href="maps.pdf" target="_blank" rel="noopener">Open printable maps (PDF) ↗</a></p>
-<p>Read the gold line before each pull. Use <strong>Full guide</strong> to brief assigned players and troubleshoot wipes. Role filters keep every shared mechanic visible.</p>
-<p class="mapnote">Choose a numbered step to see each move. Each diagram uses ten example players with two healers. The room outlines are illustrative. Use landmarks and in-game range checks for spacing. <a href="https://muscalab.com/boss-strategies/barrow-deeps">Combat-log maps ↗</a></p><nav><select id=boss aria-label="Encounter"><option value="-1">All encounters</option></select><button id=quick>Pull briefing</button><button id=full>Full guide</button><select id=role aria-label="Role"><option value="">All roles</option><option value=T>🛡 Tank</option><option value=H>✚ Healer</option><option value=D>⚔ DPS</option></select><button onclick="window.print()">Print view</button></nav>
+<nav><select id=boss aria-label="Encounter"><option value="-1">All encounters</option></select><button id=quick>Pull briefing</button><button id=full>Full guide</button><select id=role aria-label="Role"><option value="">All roles</option><option value=T>🛡 Tank</option><option value=H>✚ Healer</option><option value=D>⚔ DPS</option></select><button onclick="window.print()">Print view</button></nav>
 <div id=legend></div><main></main>
-<details><summary>Sources and how to use the notes</summary>
-<p>Boss portraits from <a href="https://mobalytics.gg/wow-forever/raids/barrow-deeps-overview-bosses-and-loot">Mobalytics</a> · World of Warcraft © Blizzard Entertainment. The spider portrait shows Khalith.</p><p>I compared selected passages from YouTube’s spoken transcripts and live raid calls with visible viewer comments, written tactics, combat-log summaries and Blizzard’s tuning notes. I did not independently verify footage frame by frame. Chapter links open the relevant guide sections. Automated captions can mishear spell names.</p>
-<p><a href="https://www.youtube.com/watch?v=rjgiGq1GTy8">Skook • post-nerf guide and comments</a> · <a href="https://www.youtube.com/watch?v=NefckV7aA5A">Skook • raid leader POV and comments</a> · <a href="https://www.youtube.com/watch?v=VoaskedZCHw">ZugWW • main tank POV</a> · <a href="https://www.youtube.com/watch?v=xTaEG7UCXyI">Whiter • narrated guide with earlier footage</a></p>
-<p><a href="https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356">Blizzard • December 10 changes</a> · <a href="https://zephras.com/guides/dungeons-raids/the-barrow-deeps/">Zephras • spell names and timings</a> · <a href="https://questcorehq.com/wowdb/forever/guides/raids/the-barrow-deeps">QuestCore • prison encounters</a> · Each encounter links to PullPlan’s log analysis.</p>
-<p>Each leader note groups examples by the decision players had to make. Comments are anecdotes. Skook’s two videos give one leader’s perspective, and written guides may use the same footage. Strategies and suggested assignments reflect my synthesis. Approximate timings can change. “Good to know” includes required jobs for the indicated roles. “Periphery” means no extra voice call is needed.</p></details>
+
 <script>
 const data=[
 ["Chillhowl","2 tanks • mark the next clear patch","Spread over five yards. Sidestep snowballs. When he pulls, run past 20 yards and wait for the smash before going back.","chillhowl",76,122,
@@ -158,7 +153,7 @@ function panel(i){
  const j=stages[i],set=rooms[i],slug=i===3?'khalith-the-dreadspinner':data[i][3]
  return '<div class="steps">'+set.map(([name],k)=>`<button aria-pressed="${j===k}" onclick="stepTo(${i},${k})">${k+1} · ${name}</button>`).join('')+'</div><div class="keys">'+Object.entries({T:'Tank',H:'Healer',M:'Melee',R:'Ranged',B:i===3?'A / K · Spiders':'Boss'}).map(([k,v])=>'<strong style="color:'+col[k]+'">'+(k==='B'&&i===3?'':k+' · ')+v+'</strong>').join('')+'</div>'+
  set.map(([name,p,h,tip],k)=>`<div class="frame ${j===k?'now':''}"><div class="diagram">${chart(i,k)}</div><div class="cue"><small>${k+1} / ${set.length} &nbsp; ${name}</small><p>${tip}</p></div></div>`).join('')+
- `<p class="mapnote">Solid arrows highlight key moves from the preceding view. ${i===2?'Dashed lines show attacks. ':''}Positions are schematic. <a href="https://muscalab.com/boss-strategies/barrow-deeps/${slug}#positioning" target="_blank" rel="noopener">View room heatmap ↗</a></p>`
+ `<p class="mapnote">Solid arrows · movement ${i===2?' &nbsp; Dashed lines · attacks':''}</p>`
 }
 function stepTo(i,k){stages[i]=k;let el=$('map'+i);el.innerHTML=panel(i);el.querySelectorAll('button')[k].focus({preventScroll:true})}
 
@@ -185,7 +180,7 @@ html+='<div class="map" id="map'+i+'">'+panel(i)+'</div>';
 if(!expanded&&j>0&&!(role.value&&j===1))return;
 const rows=group.filter(x=>!j||!role.value||x[2].includes(role.value));
 if(rows.length)html+='<h3 class="'+['','sub','low'][j]+'">'+['Everyone must know','Good to know · assigned jobs','Periphery / don’t worry'][j]+'</h3>'+rows.map(([skill,action,r])=>'<section>'+icon(r||'THD')+'<b>'+skill+'</b><div>'+action+'</div></section>').join('')});
-if(expanded)html+='<h3>Raid leader note</h3><p>'+note+'</p><footer><a href="https://pullplan.net/barrow-deeps/'+slug+'.html">Log analysis</a> &nbsp; · &nbsp; <a href="https://www.youtube.com/watch?v=xTaEG7UCXyI&t='+w+'s">Whiter chapter</a></footer>';
+if(expanded)html+='<h3>Raid leader note</h3><p>'+note+'</p>';
 html+='</article>'});
 if(+boss.value===-1||+boss.value===5)html+='<article><small>Prison • awaiting verified pulls</small><h2>Three encounters remain</h2><p>Ravus and Darlissa · Del’lynar Songwood · Sonya Darkhallow</p><p>I found no verified live ability breakdown for these encounters by December 13. Leave their role assignments open until live evidence is available.</p></article>';
 document.querySelector('main').innerHTML=html}

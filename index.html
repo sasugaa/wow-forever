@@ -47,8 +47,8 @@ const data=[
 ["Earth • Call of the Earth","Pairs #4 · All four #4. Kill Earth last. The OT primarily deals damage. When Earth summons Rumblers, switch to Defensive Stance, equip a shield and pick up the adds. Resume DPS once they despawn.","TD"]],
 [["Raging Rumblers","Keep DPS on totems. The adds disappear when Earth dies.","TD"]],
 "Call the change at 30% before the wave. Wind moves ahead of Water. Keep ranged on bubble rescue even while the raid focuses Fire or Wind."],
-["Khalith the Dreadspinner & Broodweaver Arrax","1 tank • name a slow owner and poison cleansers","Kite the small spider around the big one. Avoid white webs, break cocoons immediately and finish both spiders together. If one dies too early, the surviving spider will enrage.","khalith",545,515,
-[["Fixate / floor webs","Khalith chases one player. If chosen, keep moving around Arrax on clear floor. Avoid dragging Khalith far away from melee."],
+["Khalith the Dreadspinner & Broodweaver Arrax","1 tank • name a slow owner and poison cleansers","Kite the small spider clockwise around the big one. Avoid white webs, break cocoons immediately and finish both spiders together. If one dies too early, the surviving spider will enrage.","khalith",545,515,
+[["Fixate / floor webs","Khalith chases one player. If chosen, keep moving clockwise around Arrax on clear floor. Avoid dragging Khalith far away from melee."],
 ["Coiled Gallows / cocoon","Call the trapped player’s name. Attack the hanging web immediately to release them."],
 ["Survivor enrage","Watch both health bars. Ease off the lower one and finish within seconds of each other."]],
 [["Fixate control","Hold Arrax near center. Assign a permanent slow on Khalith and a backup. Cleave while keeping health balanced.","TD"],
@@ -94,9 +94,9 @@ const elder=pos(false,[[300,168],[300,114],[169,143],[437,144],[252,194],[300,22
 elder.OT=elder.M3;delete elder.M3
 const fire={...elder,M1:[220,241],M2:[267,256],OT:[304,233]}
 const adds={...fire,OT:[393,268]}
-const spider=pos(false,[[300,158],[300,106],[155,170],[444,172],[259,190],[300,211],[341,190],[101,265],[205,309],[410,312],[500,258]])
-delete spider.B;Object.assign(spider,{A:[300,158],K:[356,225]})
-const chase={...spider,K:[380,141],R3:[307,53]}
+const spider=pos(false,[[300,158],[300,106],[155,170],[444,172],[259,190],[300,211],[341,190],[101,265],[405,97],[200,306],[500,258]])
+delete spider.B;Object.assign(spider,{A:[300,158],K:[244,225]})
+const chase={...spider,K:[233,141],R3:[296,56]}
 const water=pos(false,[[452,204],[394,231],[225,112],[237,293],[402,165],[454,136],[445,267],[118,138],[110,246],[310,183],[324,321]])
 water.T2=water.R4; delete water.R4;
 const split={...water,R1:[109,99],R2:[86,273],R3:[320,92]}
@@ -127,9 +127,9 @@ const rooms=[
 ['All four',adds,four+label(305,50,'30% • ALL FOUR',amber)+label(455,280,'ADDS',sky),'All four: 1 Fire → 2 Wind → 3 Water → 4 Earth. Use cooldowns. OT equips a shield, switches to Defensive Stance and collects adds while DPS kill totems. Resume DPS when Earth dies.','OT',[['R1',[161,202]]]]
 ],
 [
-['Pull',spider,web()+label(300,55,'KEEP A CLEAR LOOP',sky),'A = Arrax, the large spider. Hold it steady. K = Khalith, the small spider. Assign a slow. Keep the middle open and leave the outside clear for runners.'],
-['Fixate',chase,web()+glow(chase,'R3',amber),'R3 is chased in this example. Run around Arrax through clear ground, avoiding white webs. Other ranged hold their lanes and refresh the slow. Any player can be chosen.','R3 K',[],{R3:'M410 312 C475 210 396 59 307 53',K:'M356 225 Q398 194 380 141'}],
-['Next target',{...spider,K:[237,93],R3:[405,276],R2:[169,97]},web()+glow({R2:[169,97]},'R2',amber),'When Fixate changes, R2 takes over the loop. R3 returns outside once clear. If anyone is caught, break the cocoon immediately. Keep both health bars close.','R2 R3 K',[],{R2:'M205 309 Q202 197 169 97',R3:'M307 53 Q424 88 405 276',K:'M380 141 Q342 60 237 93'}]
+['Pull',spider,web()+label(300,55,'KITE CLOCKWISE',sky),'A = Arrax, the large spider. Hold it steady. K = Khalith, the small spider. Assign a slow. Keep the middle open and leave the outside clear for runners.'],
+['Fixate',chase,web()+glow(chase,'R3',amber),'R3 is chased in this example. Run clockwise around Arrax through clear ground, avoiding white webs. Other ranged hold their lanes and refresh the slow. Any player can be chosen.','R3 K',[],{R3:'M200 306 C172 160 207 61 296 56',K:'M244 225 Q219 194 233 141'}],
+['Next target',{...spider,K:[380,135],R3:[296,56],R2:[397,292]},web()+glow({R2:[397,292]},'R2',amber),'When Fixate changes, R2 continues clockwise down the right side. R3 stays clear. If anyone is caught, break the cocoon immediately. Keep both health bars close.','R2 K',[],{R2:'M405 97 Q422 213 397 292',K:'M233 141 C242 63 372 60 380 135'}]
 ],
 [
 ['Pull',water,well,'Keep T1 against the well rim. Spread melee around its edge. Healers cover the upper and lower groups. T2 collects Tears and moves between drop sites.'],
@@ -200,7 +200,7 @@ const cards=[
 'Cover both sides · Heal trapped players · Focus the tank during Wind',
 'Single-target totems · Break nearby bubbles · Save cooldowns for 30%',
 'Spread 8 yd for Chain Lightning · Free trapped healers immediately'],
-['Kite Khalith around Arrax · Avoid white webs · Break cocoons immediately · Finish both together.',
+['Kite Khalith clockwise around Arrax · Avoid white webs · Break cocoons immediately · Finish both together.',
 'Hold Arrax in the center · Mitigate Pierce · Save extra coverage for Blight overlaps',
 'Top up before Blight · Cleanse poison · Pre-heal Pierce',
 'Keep Khalith slowed if assigned · Cleave both · Ease off the lower-health spider',

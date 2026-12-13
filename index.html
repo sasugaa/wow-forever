@@ -30,16 +30,17 @@ const data=[
 ["Amethyst Attunement","Prepare for a series of three punches. Name the next tank aloud and keep the frontal out of the group.","T"]],
 [["Cycle timing","Guides differ on when the large crystal appears. Use casts and ground effects instead of a memorized countdown.","THD"]],
 "One viewer reported repeated wipes here even though the spiders went smoothly. Skook’s live calls emphasize confirming each taunt. If someone dies to a punch, check who was in front and whether the handoff landed before changing healing assignments."],
-["Elder Tangleclaw","1 tank • assign ranged bubble rescue","Spread for lightning. Single-target Fire → Wind → Water → Earth. Call your bubble. Ranged free trapped healers immediately. Save cooldowns for all four at 30%.","elder-tangleclaw",353,229,
-[["Chain Lightning","Keep roughly 8 yd apart where possible. Stay inside healer range."],
-["Summon Totem / Totemic Resurgence","Two totems usually appear together. At about 30% expect all four. Stop boss damage and follow the same priority."],
+["Elder Tangleclaw","1 main tank • OT deals damage until Earth spawns adds","Pairs: Fire → Water → Wind (Air) → Earth. All four at 30%: Fire → Wind → Water → Earth. Spread for lightning. Ranged break healer bubbles immediately.","elder-tangleclaw",353,229,
+[["Chain Lightning","Spread about 8 yd apart while staying in healer range."],
+["Summon Totem","Single-target the higher priority of the two active totems. Fire first, Water second, Wind (Air) third, Earth last."],
+["Totemic Resurgence • 30%","Save cooldowns for all four. Kill 1 Fire → 2 Wind → 3 Water → 4 Earth. Keep breaking bubbles."],
 ["Crushing Waters","Call your name if trapped. Attack the bubble itself to free the player. Killing Water alone leaves them trapped."]],
-[["Fire • Flame Nova","Focus Fire immediately as its raid pulses ramp. If a healer is trapped, melee stay on Fire while ranged break the bubble.","DH"],
-["Wind • Furious Assault","Use mitigation as attack speed ramps. Focus tank heals until Wind dies. DPS switch here after Fire.","THD"],
-["Water • Crushing Waters","Heal the captive through the damage. Melee can break nearby bubbles. Kill Water to prevent more captures.","HD"],
-["Earth • Call of the Earth","Collect Raging Rumblers and keep them off healers. Kill Earth last to remove them.","TD"]],
-[["Raging Rumblers","Skip dedicated add damage. Control strays if the tank needs help.","TD"]],
-"Separate the totem order from rescue duty. Skook and ZugWW both use split calls for Fire plus a bubble. A viewer suggested brief kiting during Wind. Treat that as a fallback only if the tank can stay in healing range."],
+[["Fire • Flame Nova","Pairs #1 · All four #1. Kill Fire first before its raid damage ramps up. Melee stay on Fire while ranged free trapped healers.","DH"],
+["Water • Crushing Waters","Pairs #2 · All four #3. Kill Water before Wind in pairs and after Wind when all four appear. Heal the captive and break the bubble separately.","HD"],
+["Wind (Air) • Furious Assault","Pairs #3 · All four #2. When all four appear, switch here immediately after Fire. Use mitigation and focus heals on the main tank as attack speed rises.","THD"],
+["Earth • Call of the Earth","Pairs #4 · All four #4. Kill Earth last. The OT primarily deals damage. When Earth summons Rumblers, switch to Defensive Stance, equip a shield and pick up the adds. Resume DPS once they despawn.","TD"]],
+[["Raging Rumblers","Keep DPS on totems. The adds disappear when Earth dies.","TD"]],
+"Call the change at 30% before the wave. Wind moves ahead of Water. Keep ranged on bubble rescue even while the raid focuses Fire or Wind."],
 ["Khalith the Dreadspinner & Broodweaver Arrax","1 tank • name a slow owner and poison cleansers","Kite the small spider around the big one. Avoid white webs, break cocoons immediately and finish both spiders together.","khalith",545,515,
 [["Fixate / floor webs","Khalith chases one player. If chosen, keep moving around Arrax on clear floor. Avoid dragging Khalith far away from melee."],
 ["Coiled Gallows / cocoon","Call the trapped player’s name. Attack the hanging web immediately to release them."],
@@ -65,7 +66,7 @@ function icon(s){return '<i>'+[...s].map(k=>'<span class="'+k+'" title="'+icons[
 $('legend').innerHTML=Object.keys(icons).map(k=>icon(k)+' '+icons[k][1]).join(' &nbsp; ');
 data.forEach(([n],i)=>boss.add(new Option(i===3?'Khalith & Arrax':n,i)));boss.add(new Option('Prison encounters',5));
 const amber='#ffcd77',red='#ff8786',mint='#7de6b0',sky='#86cdff',lilac='#cbb2ff',white='#ecf2fb'
-const col={T:sky,H:mint,M:'#ffac83',R:lilac,B:amber,A:amber,K:amber}
+const col={OT:sky,O:sky,T:sky,H:mint,M:'#ffac83',R:lilac,B:amber,A:amber,K:amber}
 const ring=(x,y,r,c,opacity=.15,dash='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity="${opacity}" stroke="${c}" stroke-width="2" stroke-dasharray="${dash}"/>`
 const label=(x,y,s,c=white,z=15)=>`<text x="${x}" y="${y+5}" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="${z}" font-weight="bold" fill="${c}" stroke="#0c1823" stroke-width="3" paint-order="stroke">${s}</text>`
 const path=(d,c,w=3,dash='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash}" fill="none" stroke-linecap="round"/>`
@@ -84,7 +85,9 @@ const rock=pos(true,[[493,195],[544,195],[427,98],[345,107],[344,284],[461,153],
 const swap={...rock,T1:[412,279],T2:[541,184]}
 const shift=pos(true,[[358,301],[425,270],[369,351],[229,105],[233,265],[391,255],[351,244],[307,276],[149,147],[306,137],[141,233]])
 const elder=pos(false,[[300,168],[300,114],[169,143],[437,144],[252,194],[300,222],[348,194],[105,245],[204,302],[393,309],[498,249]])
-const fire={...elder,M1:[223,224],M2:[260,258],M3:[298,251]}
+elder.OT=elder.M3;delete elder.M3
+const fire={...elder,M1:[220,241],M2:[267,256],OT:[304,233]}
+const adds={...fire,OT:[393,268]}
 const spider=pos(false,[[300,158],[300,106],[155,170],[444,172],[259,190],[300,211],[341,190],[101,265],[205,309],[410,312],[500,258]])
 delete spider.B;Object.assign(spider,{A:[300,158],K:[356,225]})
 const chase={...spider,K:[380,141],R3:[307,53]}
@@ -94,7 +97,9 @@ const split={...water,R1:[109,99],R2:[86,273],R3:[320,92]}
 const pools=()=>[[177,181],[166,314],[325,161]].map(([x,y],j)=>zone(x,y,27,''+(j+1),mint)).join('')
 const wall=path('M501 89 Q584 191 504 286 Q454 347 337 356',sky,5)+label(459,64,'EAST WALL',sky)+label(156,86,'N',white)+path('M156 68V35 M149 44L156 35 163 44',white,2)
 const cone='<path d="M493 195L553 147 Q567 195 553 243Z" fill="#ef796b" fill-opacity=".42"/>'
-const four=zone(257,215,21,'F',red)+zone(375,172,21,'W',amber)+zone(230,130,21,'≈',sky)+zone(332,273,21,'E','#c5b593')
+const totem=(x,y,n,name,c)=>`<rect x="${x-54}" y="${y-18}" width="108" height="36" rx="12" stroke="${c}" stroke-width="2" fill="#0c1823"/><circle cx="${x-35}" cy="${y}" r="14" fill="${c}"/><text x="${x-35}" y="${y+6}" text-anchor="middle" font-size="18" font-weight="bold" fill="#101923">${n}</text>`+label(x+15,y,name,c,17)
+const pair=totem(212,201,1,'Fire',red)+totem(218,97,2,'Water',sky)
+const four=totem(212,201,1,'Fire',red)+totem(395,201,2,'Wind',amber)+totem(218,97,3,'Water',sky)+totem(302,316,4,'Earth','#ebceac')
 const web=()=>[[101,170],[501,182],[361,341]].map(([x,y])=>ring(x,y,27,white,.1,'4 3')+label(x,y,'web',white,13)).join('')
 const well=ring(452,204,100,'#68b3d5',.1)+ring(452,204,74,'#537c9a',.22)+label(499,228,'WELL',sky,13)
 const glow=(a,k,c)=>ring(...a[k],23,c,.13,'5 3')
@@ -111,9 +116,9 @@ const rooms=[
 ['Crystal',shift,wall+zone(224,194,45,'SPIRE','#91a6c0')+ring(493,195,53,red,.15,'6 4')+label(493,175,'CRYSTAL',red,13)+'<path d="M358 301L315 358 418 344Z" fill="#ef796b" opacity=".42"/>','When the crystal appears, move clockwise from east toward the south wall. Melee follow behind the boss. Healers and ranged rotate through the inner lane, avoiding the spire and frontal.','B T2 M3 H1 H2 R2',[],{B:'M493 195 Q467 310 358 301',T2:'M541 184 Q557 320 369 351',M3:'M461 237 Q393 218 307 276'}]
 ],
 [
-['Pull',elder,label(300,58,'SPREAD • 8 yd',sky),'Hold the boss centrally. Melee spread along his back. Healers cover opposite halves of the ranged arc. Leave gaps for Chain Lightning.'],
-['Fire + bubble',fire,zone(257,215,21,'F',red)+zone(230,130,21,'≈',sky)+glow(elder,'H2',sky)+label(443,103,'BUBBLE',sky),'Example Fire and Water pair. Melee step to Fire. Ranged shoot H2’s bubble from their spread positions. Dashed lines show targeting only.','M2 M3',[['R3','H2'],['R4','H2']]],
-['All four',fire,four+label(305,58,'30% • ALL FOUR',amber),'F = Fire, W = Wind, ≈ = Water, E = Earth. Actual spawns vary. Use the same priority and break active bubbles. The tank collects Rumblers while everyone else stays spread.','', [['R1',[257,215]],['R2',[257,215]]]]
+['Pull',elder,label(300,53,'PAIRS • SPREAD 8 yd',sky),'T1 holds the boss in the middle. The OT starts as melee DPS. Whenever Earth summons adds, the OT switches to Defensive Stance, equips a shield and picks up the Rumblers.'],
+['Fire + bubble',fire,pair+glow(elder,'H2',sky)+label(443,103,'BUBBLE',sky),'Pairs: Fire → Water → Wind (Air) → Earth. In this pair, melee and OT hit Fire first, then Water. Ranged break H2’s bubble immediately from their spread positions.','OT',[['R3','H2'],['R4','H2']]],
+['All four',adds,four+label(305,50,'30% • ALL FOUR',amber)+label(455,280,'ADDS',sky),'All four: 1 Fire → 2 Wind → 3 Water → 4 Earth. Use cooldowns. OT equips a shield, switches to Defensive Stance and collects adds while DPS kill totems. Resume DPS when Earth dies.','OT',[['R1',[161,202]]]]
 ],
 [
 ['Pull',spider,web()+label(300,55,'KEEP A CLEAR LOOP',sky),'A = Arrax, the large spider. Hold it steady. K = Khalith, the small spider. Assign a slow. Keep the middle open and leave the outside clear for runners.'],
@@ -143,7 +148,7 @@ function chart(i,j){
  out+=ring(...a,7,c,.2)+path(d,'#0b1722',6)+path(d,c,3)+`<path transform="translate(${x} ${y}) rotate(${angle})" d="M2 0L-12 -7V7Z" fill="${c}"/>`
  }
  for(let [k,[x,y]] of Object.entries(players)){
- let c=col[k[0]],isBoss=k.length===1,em=role.value&&role.value===('MR'.includes(k[0])?'D':k[0])
+ let c=col[k[0]],isBoss=k.length===1,em=role.value&&(k==='OT'?['D','T'].includes(role.value):role.value===('MR'.includes(k[0])?'D':k[0]))
  if(em)out+=ring(x,y,19,white,.08)
  out+=`<circle cx="${x}" cy="${y}" r="${isBoss?20:16}" fill="${c}" stroke="#091421" stroke-width="2"/><text x="${x}" y="${y+5}" fill="#101923" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="bold" font-size="${isBoss?18:14}">${k}</text>`
  }
@@ -151,7 +156,7 @@ function chart(i,j){
 }
 function panel(i){
  const j=stages[i],set=rooms[i],slug=i===3?'khalith-the-dreadspinner':data[i][3]
- return '<div class="steps">'+set.map(([name],k)=>`<button aria-pressed="${j===k}" onclick="stepTo(${i},${k})">${k+1} · ${name}</button>`).join('')+'</div><div class="keys">'+Object.entries({T:'Tank',H:'Healer',M:'Melee',R:'Ranged',B:i===3?'A / K · Spiders':'Boss'}).map(([k,v])=>'<strong style="color:'+col[k]+'">'+(k==='B'&&i===3?'':k+' · ')+v+'</strong>').join('')+'</div>'+
+ return '<div class="steps">'+set.map(([name],k)=>`<button aria-pressed="${j===k}" onclick="stepTo(${i},${k})">${k+1} · ${name}</button>`).join('')+'</div><div class="keys">'+Object.entries({T:'Tank',...(i===2?{OT:'Off-tank'}:{}),H:'Healer',M:'Melee',R:'Ranged',B:i===3?'A / K · Spiders':'Boss'}).map(([k,v])=>'<strong style="color:'+col[k]+'">'+(k==='B'&&i===3?'':k+' · ')+v+'</strong>').join('')+'</div>'+
  set.map(([name,p,h,tip],k)=>`<div class="frame ${j===k?'now':''}"><div class="diagram">${chart(i,k)}</div><div class="cue"><small>${k+1} / ${set.length} &nbsp; ${name}</small><p>${tip}</p></div></div>`).join('')+
  `<p class="mapnote">Solid arrows · movement ${i===2?' &nbsp; Dashed lines · attacks':''}</p>`
 }

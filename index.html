@@ -27,7 +27,7 @@ const data=[
 ["Blizzard healing","Top up before the leap and use mobile heals during the pull.","H"]],
 [["Squall timing","Roughly 10 seconds of pulling. The safe return cue is Smash itself.","THD"]],
 "Swap timing varied. Skook briefed 10–15 stacks and called a later handoff live. ZugWW planned for 20. Agree on an early handoff and adjust to tank health. If several melee drop together, check spacing after the pull."],
-["Amethrax","2 tanks • choose a direction along the wall","Only the active tank stands in front. Stay behind him toward the middle. Move with him when the crystal appears. Tanks swap every punch.","amethrax",222,320,
+["Amethrax","2 tanks • start east and move clockwise","Pull to the east wall. Only the active tank stands in front. Stay behind him toward the middle. Move with him when the crystal appears. Tanks swap every punch.","amethrax",222,320,
 [["Crystal Breaker","Keep the frontal clear, including the off-tank until handoff. If the boss turns loose, stop damage and get out of his facing."],
 ["Amethyst Expulsion / Unstable Amethyst","Move away from the new large crystal. Follow the tank along the wall without crossing old crystal zones."]],
 [["Crystal Breaker / Jagged Wounds","Brace against the wall. After each hit the next tank taunts and faces him outward. Confirm threat before the previous tank moves behind. Cover repeat hits while Wounds remains.","TH"],
@@ -85,9 +85,9 @@ const pos=(two,arr)=>Object.fromEntries((two?'B T1 T2 H1 H2 M1 M2 M3 R1 R2 R3':'
 const chill=pos(true,[[203,171],[156,141],[161,209],[293,84],[315,283],[207,119],[254,168],[222,222],[401,100],[455,192],[410,304]])
 const run=pos(true,[[203,171],[95,95],[96,248],[335,72],[343,298],[225,51],[351,167],[227,306],[401,100],[455,192],[410,304]])
 const reset=pos(true,[[367,183],[338,141],[369,126],[341,80],[190,301],[319,201],[366,233],[416,200],[430,91],[300,337],[460,304]])
-const rock=pos(true,[[300,99],[300,54],[217,142],[203,207],[392,205],[254,128],[300,149],[346,128],[154,260],[217,303],[394,287]])
-const swap={...rock,T1:[369,162],T2:[282,55]}
-const shift=pos(true,[[458,189],[383,128],[515,178],[205,146],[351,296],[414,166],[407,209],[441,239],[176,195],[214,269],[352,343]])
+const rock=pos(true,[[493,195],[544,195],[427,98],[345,107],[344,284],[461,153],[437,195],[461,237],[235,85],[321,197],[224,305]])
+const swap={...rock,T1:[412,279],T2:[541,184]}
+const shift=pos(true,[[358,301],[425,270],[369,351],[229,105],[233,265],[391,255],[351,244],[307,276],[149,147],[306,137],[141,233]])
 const elder=pos(false,[[300,168],[300,114],[169,143],[437,144],[252,194],[300,222],[348,194],[105,245],[204,302],[393,309],[498,249]])
 const fire={...elder,M1:[223,224],M2:[260,258],M3:[298,251]}
 const spider=pos(false,[[300,158],[300,106],[155,170],[444,172],[259,190],[300,211],[341,190],[101,265],[205,309],[410,312],[500,258]])
@@ -97,8 +97,8 @@ const water=pos(false,[[452,204],[394,231],[225,112],[237,293],[402,165],[454,13
 water.T2=water.R4; delete water.R4;
 const split={...water,R1:[109,99],R2:[86,273],R3:[320,92]}
 const pools=()=>[[177,181],[166,314],[325,161]].map(([x,y],j)=>zone(x,y,27,''+(j+1),mint)).join('')
-const wall=path('M145 54 Q301 -8 468 57 Q566 111 555 223',sky,5)+label(425,42,'WALL',sky)
-const cone='<path d="M300 99 L243 26 L357 26Z" fill="#ef796b" fill-opacity=".34"/>'
+const wall=path('M501 89 Q584 191 504 286 Q454 347 337 356',sky,5)+label(459,64,'EAST WALL',sky)+label(156,86,'N',white)+path('M156 68V35 M149 44L156 35 163 44',white,2)
+const cone='<path d="M493 195L553 147 Q567 195 553 243Z" fill="#ef796b" fill-opacity=".42"/>'
 const four=zone(257,215,21,'F',red)+zone(375,172,21,'W',amber)+zone(230,130,21,'≈',sky)+zone(332,273,21,'E','#c5b593')
 const web=()=>[[101,170],[501,182],[361,341]].map(([x,y])=>ring(x,y,27,white,.1,'4 3')+label(x,y,'web',white,13)).join('')
 const well=ring(452,204,100,'#68b3d5',.1)+ring(452,204,74,'#537c9a',.22)+label(499,228,'WELL',sky,13)
@@ -111,9 +111,9 @@ const rooms=[
 ['Re-form',reset,zone(203,171,61,'ICE',sky),'Once Smash lands, move to clear ground. Follow the new tank position and rebuild the spread. The handoff shown is optional if stacks are low.','B M1 M3 H2 R3',[],{M1:'M225 51 Q298 66 319 201'}]
 ],
 [
-['Pull',rock,wall+cone+zone(300,248,45,'SPIRE','#91a6c0'),'T1 backs against the outer wall. T2 waits off the frontal. Melee stand behind the boss. Ranged and healers use the inside lane with line of sight around the spire.'],
-['Breaker',swap,wall+cone+zone(300,248,45,'SPIRE','#91a6c0'),'After the punch, T2 taunts and braces at the wall. T1 steps out after confirmation. Everyone else holds behind. Reverse the handoff on the next punch.'],
-['Crystal',shift,wall+zone(300,248,45,'SPIRE','#91a6c0')+ring(300,99,57,red,.15,'6 4')+label(285,77,'CRYSTAL',red,13)+'<path d="M458 189L545 127 559 221Z" fill="#ef796b" opacity=".34"/>','When a crystal occupies the tank spot, move clockwise along the wall. Melee trail the boss. Healers and ranged rotate inside, keeping away from the spire and the frontal.','B T2 M3 H1 H2 R3',[],{B:'M300 99 Q435 83 458 189',M3:'M346 128 Q352 237 441 239'}]
+['Pull',rock,wall+cone+zone(224,194,45,'SPIRE','#91a6c0'),'T1 starts with their back to the east wall. Face Amethrax east. T2 waits outside the frontal. Melee stand behind the boss. Healers and ranged stay inside with clear sightlines.'],
+['Breaker',swap,wall+cone+zone(224,194,45,'SPIRE','#91a6c0'),'After the punch, T2 taunts with their back to the east wall. T1 steps out after confirmation. Everyone else stays behind the boss. Reverse the handoff on the next punch.','T1 T2',[],{T1:'M544 195 Q537 301 412 279',T2:'M427 98 Q521 81 541 184'}],
+['Crystal',shift,wall+zone(224,194,45,'SPIRE','#91a6c0')+ring(493,195,53,red,.15,'6 4')+label(493,175,'CRYSTAL',red,13)+'<path d="M358 301L315 358 418 344Z" fill="#ef796b" opacity=".42"/>','When the crystal appears, move clockwise from east toward the south wall. Melee follow behind the boss. Healers and ranged rotate through the inner lane, avoiding the spire and frontal.','B T2 M3 H1 H2 R2',[],{B:'M493 195 Q467 310 358 301',T2:'M541 184 Q557 320 369 351',M3:'M461 237 Q393 218 307 276'}]
 ],
 [
 ['Pull',elder,label(300,58,'SPREAD • 8 yd',sky),'Hold the boss centrally. Melee spread along his back. Healers cover opposite halves of the ranged arc. Leave gaps for Chain Lightning.'],

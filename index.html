@@ -3,10 +3,16 @@
 *{box-sizing:border-box}body{background:#10171e;color:#eef3f4;font:16px/1.48 system-ui;margin:auto;max-width:970px;padding:24px}h1,h2{font-family:Georgia;margin:6px 0;line-height:1.15}h1{font-size:clamp(36px,6vw,60px)}h2{font-size:28px}small,h3{font-size:12px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase;color:#83d9c6}p{margin:9px 0;color:#ccdae1}article,details{background:#19252e;border:1px solid #344650;border-radius:14px;margin:18px 0;padding:22px}nav{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:#10171ef5;padding:10px 0;z-index:2}button,select{color:inherit;font:600 14px system-ui;background:#22323e;border:1px solid #466070;border-radius:7px;padding:9px;cursor:pointer}button[aria-pressed=true]{color:#0c2228;background:#8de1cf}blockquote{border-left:3px solid #f7cb87;color:#ffe0a8;background:#2d3032;padding:12px 15px;margin:16px 0;font-weight:600}section{display:grid;grid-template-columns:90px 28% 1fr;gap:12px;border-top:1px solid #344650;padding:10px 0}i{font-style:normal;white-space:nowrap}i span{display:inline-block;width:26px;text-align:center;line-height:25px;font-weight:700;background:#304554;border-radius:6px;margin-right:3px}.H{color:#91f1b0}.T{color:#92d6ff}.D{color:#ffafa1}a{color:#a7d8fe}summary{cursor:pointer;font-weight:bold}footer{font-size:14px;color:#bccbd6;margin-top:15px}h3{margin:22px 0 7px}.sub{color:#f2c886}.low{color:#b3bfd0}b{line-height:1.35} @media(max-width:640px){body{padding:12px}article{padding:15px}section{grid-template-columns:86px auto;gap:5px}section div{grid-column:1/-1}nav{position:static}}@media print{body,article,details,blockquote,p,small,footer,a,h3,.low,.sub{background:white;color:black}article{break-inside:avoid;padding:10px}nav{display:none}body{font-size:12px}i span{background:white;color:black!important}}
 select{max-width:100%}.steps,.keys{display:flex;flex-wrap:wrap;gap:7px}.keys{font-size:13px;gap:5px 15px;margin:12px 0}.map{margin:19px 0}.frame{display:none}.frame.now{display:grid;grid-template-columns: minmax(0,2.2fr) minmax(0,1fr);align-items:center;gap:17px;background:#101c26;border-radius:10px;overflow:hidden}.cue{padding:12px 14px 12px 0}.cue p{font-size:15px}.diagram svg{display:block;width:100%;height:auto}.mapnote{font-size:13px;color:#afc7d6}.steps button{font-size:13px}.steps button:focus-visible{outline:2px solid white} @media(max-width:740px){.frame.now{display:block}.cue{padding:12px}.steps button{padding:7px}.steps{gap:4px}.keys{font-size:12px;gap:4px 10px}}@media print{article{break-inside:auto;break-before:page}.steps{display:none}.frame,.frame.now{display:grid;grid-template-columns:55% 42%;gap:3%;align-items:center;break-inside:avoid;background:white;margin-bottom:12px}.cue p{font-size:12px}.keys strong{color:black!important}.mapnote{color:black}svg{print-color-adjust:exact}}
 .intro{display:grid;grid-template-columns:25% 1fr;gap:18px;align-items:center}.intro img{width:100%;height:205px;object-fit:contain;background:radial-gradient(ellipse,#415869,transparent 72%)}.watch{display:flex;flex-wrap:wrap;gap:7px}.film{color:#fff;text-decoration:none;border:1px solid #516678;border-radius:7px;background:#253a49;font:bold 14px system-ui;padding:9px}.film:hover,.film:focus-visible{background:#395667;text-decoration:underline}.note{font-size:13px;margin:7px 0 0}.intro blockquote{margin:12px 0}@media(max-width:650px){.intro{display:block}.intro img{height:148px}.film{font-size:13px;padding:8px}}@media print{.intro{display:grid;grid-template-columns:135px 1fr;gap:10px}.intro img{height:124px}.intro small{color:#1b655c;font-size:10px}.intro h2{font-size:23px}.intro blockquote{margin:5px 0;font-size:13px;padding:5px 8px}.film{font-size:12px;color:#17486d;background:white;padding:3px 6px}.note{font-size:11px;margin:4px 0}.keys{margin:6px 0}}
+.sheet{border:1px solid #b88d42;background:linear-gradient(135deg,#101324,#171c2c);padding:24px 30px 30px;color:white;break-inside:avoid;print-color-adjust:exact}
+.sheet header{text-align:center}.sheet h2{color:#fff4d5;font-size:clamp(24px,4vw,34px);margin:9px 0}.sheet .title{display:inline-block;color:#ffda75;letter-spacing:.15em;font:normal 21px Georgia,serif;letter-spacing:.15em;text-transform:uppercase;border-bottom:2px solid #dfbc6d;padding:0 18px 6px}
+.sheet .shared{font-size:16px;line-height:1.45;color:#e8e9f4;margin:12px auto 18px;text-wrap:balance}
+.job{display:flex;align-items:center;gap:16px;background:#1b2032;border:1px solid #b9904b;border-radius:9px;padding:12px 17px;margin-top:10px}.job h3{margin:0 0 2px;font:800 17px system-ui;color:#ffda63;letter-spacing:.04em}.job p{font-size:16px;color:#f4f6ff;margin:0;line-height:1.4}.badge{display:grid;place-items:center;flex:0 0 48px;height:48px;background:radial-gradient(circle at 42% 35%,var(--tone),var(--deep));border:3px solid #ffda81;border-radius:50%;box-shadow:0 2px 5px #0009,inset 0 0 0 2px #0005}.badge svg{width:28px;height:28px;filter:drop-shadow(0 1px 2px #0007)}
+@media(max-width:600px){.sheet{padding:15px 10px}.job{gap:10px;padding:10px}.badge{flex-basis:38px;height:38px}.badge svg{width:23px;height:23px}.job h3{font-size:15px}.job p,.sheet .shared{font-size:14px}.sheet .title{font-size:16px}}
+@media print{.sheet{break-before:auto;page-break-inside:avoid}.sheet p{background:none}.sheet h2{font-size:26px}.job p{font-size:14px}.sheet~.sheet{break-before:page}}
 </style>
 <small>WoW Forever &nbsp; / &nbsp; 10 players &nbsp; / &nbsp; 13 Dec 2026</small>
 <h1>Barrow Deeps</h1><p><a href="maps.pdf" target="_blank" rel="noopener">Open printable maps (PDF) ↗</a></p>
-<nav><select id=boss aria-label="Encounter"><option value="-1">All encounters</option></select><button id=quick>Pull briefing</button><button id=full>Full guide</button><select id=role aria-label="Role"><option value="">All roles</option><option value=T>🛡 Tank</option><option value=H>✚ Healer</option><option value=D>⚔ DPS</option></select><button onclick="window.print()">Print view</button></nav>
+<nav><select id=boss aria-label="Encounter"><option value="-1">All encounters</option></select><button id=full>Full Guide</button><button id=quick>Quick Sheet</button><select id=role aria-label="Role"><option value="">All roles</option><option value=T>🛡 Tank</option><option value=H>✚ Healer</option><option value=D>⚔ DPS</option></select><button onclick="window.print()">Print view</button></nav>
 <div id=legend></div><main></main>
 
 <script>
@@ -173,21 +179,57 @@ function intro(i,name,setup,call,s){
  let alt=i===3?'Khalith the Dreadspinner':name
  return '<div class="intro"><img alt="'+alt+'" src="'+portraits[i]+'"><div><small>'+setup+'</small><h2>'+name+'</h2><blockquote>'+call+'</blockquote><div class="watch">'+film('rjgiGq1GTy8',s,'Strategy')+film('NefckV7aA5A',moments[i],'Live kill')+(i===4?film('NefckV7aA5A',2015,'Two tanks'):'')+'</div><p class="note">Skook on YouTube · '+focusNotes[i]+'</p></div></div>'
 }
-let expanded=false;
+const jobs=[
+['Tanks','#478ce1','#123974','<path fill="white" d="M16 2 28 6V14Q28 24 16 30Q4 24 4 14V6Z"/><path fill="#bfdcff" d="M16 5 25 8V14Q25 22 16 27Z"/>'],
+['Healers','#42bf60','#10552b','<path fill="white" d="M12 3H20V12H29V20H20V29H12V20H3V12H12Z"/>'],
+['Melee','#ed4b47','#84191c','<path fill="white" d="M10 18 24 4 30 2 28 8 14 22Z"/><path stroke="white" stroke-width="3.6" stroke-linecap="round" d="M6 16 16 26M10 22 4 28"/>'],
+['Ranged','#a774e9','#512088','<path stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M6 3Q26 16 6 29L6 3M2 16H30L24 12M30 16 24 20M6 16 2 12M6 16 2 20"/>']]
+const cards=[
+['Spread over 5 yd · Sidestep snowballs · Run beyond 20 yd during Squall and wait for Smash.',
+'Swap around 10–15 stacks · Save defensives for high stacks · Move off ice',
+'Top up before the leap · Heal on the move · Watch the high-stack tank',
+'Fan out behind the boss · Run early · Spread again after Smash',
+'Keep your distance · Dodge sideways · Stay out until Smash lands'],
+['Start east · Only the active tank stands in front · Rotate clockwise when a crystal appears.',
+'Back to the east wall · Swap after every Breaker · Confirm each taunt',
+'Top up between pulses · Pre-heal the tank before each punch',
+'Stay behind Amethrax · Follow the boss around the wall · Avoid crystals',
+'Use the inside lane · Keep the frontal clear · Pause damage if a taunt misses'],
+['Pairs: Fire → Water → Wind (Air) → Earth<br>All four at 30%: Fire → Wind → Water → Earth',
+'MT saves defensives for Wind · OT deals damage, then switches to Defensive Stance and a shield for Earth adds',
+'Cover both sides · Heal trapped players · Focus the tank during Wind',
+'Single-target totems · Break nearby bubbles · Save cooldowns for 30%',
+'Spread 8 yd for Chain Lightning · Free trapped healers immediately'],
+['Kite Khalith around Arrax · Avoid white webs · Break cocoons immediately · Finish both together.',
+'Hold Arrax in the center · Mitigate Pierce · Save extra coverage for Blight overlaps',
+'Top up before Blight · Cleanse poison · Pre-heal Pierce',
+'Keep Khalith slowed if assigned · Cleave both · Ease off the lower-health spider',
+'Leave a clear kite path · Break cocoons · Balance the two health bars'],
+['Stay over 8 yd from buff carriers · One green pool per person · Clear on call · Beat 4 minutes.',
+'T1 stays in melee · T2 picks up Tears and positions them apart near carriers',
+'Call clears by name · Top up before Flood · Cover the tank for Press',
+'Spread around the rim · Kill Tears apart · Move clear of others when buffed',
+'Switch to Tears · Keep pools separate · Use the buff until called to clear']]
+function sheet(i,name){
+ const [shared,...lines]=cards[i]
+ return '<article class="sheet"><header><div class="title">Quick Sheet</div><h2>'+name+'</h2><p class="shared">'+shared+'</p></header>'+jobs.map(([job,tone,deep,art],j)=>role.value&&role.value!=='THDD'[j]?'':'<div class="job"><div class="badge" style="--tone:'+tone+';--deep:'+deep+'"><svg aria-hidden="true" viewBox="0 0 32 32">'+art+'</svg></div><div><h3>'+job+'</h3><p>'+lines[j]+'</p></div></div>').join('')+'</article>'
+}
+let expanded=true;
 function render(){
-quick.setAttribute('aria-pressed',!expanded);full.setAttribute('aria-pressed',expanded);
+$('legend').hidden=!expanded;quick.setAttribute('aria-pressed',!expanded);full.setAttribute('aria-pressed',expanded);
 let html='';
 data.forEach(([name,setup,call,slug,s,w,m,g,p,note],i)=>{
 if(+boss.value!==-1&&+boss.value!==i)return;
+if(!expanded){html+=sheet(i,name);return}
 html+='<article>'+intro(i,name,setup,call,s);
 html+='<div class="map" id="map'+i+'">'+panel(i)+'</div>';
 [m,g,p].forEach((group,j)=>{
-if(!expanded&&j>0&&!(role.value&&j===1))return;
+
 const rows=group.filter(x=>!j||!role.value||x[2].includes(role.value));
 if(rows.length)html+='<h3 class="'+['','sub','low'][j]+'">'+['Everyone must know','Good to know · assigned jobs','Periphery / don’t worry'][j]+'</h3>'+rows.map(([skill,action,r])=>'<section>'+icon(r||'THD')+'<b>'+skill+'</b><div>'+action+'</div></section>').join('')});
 if(expanded)html+='<h3>Raid leader note</h3><p>'+note+'</p>';
 html+='</article>'});
-if(+boss.value===-1||+boss.value===5)html+='<article><small>Prison • awaiting verified pulls</small><h2>Three encounters remain</h2><p>Ravus and Darlissa · Del’lynar Songwood · Sonya Darkhallow</p><p>I found no verified live ability breakdown for these encounters by December 13. Leave their role assignments open until live evidence is available.</p></article>';
+if((expanded&&+boss.value===-1)||+boss.value===5)html+='<article><small>Prison • awaiting verified pulls</small><h2>Three encounters remain</h2><p>Ravus and Darlissa · Del’lynar Songwood · Sonya Darkhallow</p><p>I found no verified live ability breakdown for these encounters by December 13. Leave their role assignments open until live evidence is available.</p></article>';
 document.querySelector('main').innerHTML=html}
 boss.onchange=role.onchange=render;quick.onclick=()=>{expanded=false;render()};full.onclick=()=>{expanded=true;render()};render()
 </script></html>

@@ -3,6 +3,14 @@
 *{box-sizing:border-box}body{margin:auto;padding:22px;max-width:1100px;background:#10171e;color:#eff4f6;font:16px/1.48 system-ui}.hub{display:flex;gap:6px;align-items:stretch;border-bottom:1px solid #394955;margin:0 0 22px;padding:0;font:600 15px/1.3 system-ui,sans-serif}.hub a{display:flex;gap:8px;align-items:center;justify-content:center;text-align:center;padding:11px 15px;border-bottom:3px solid transparent;color:#c9d5df;text-decoration:none}.hub a:hover,.hub a:focus-visible{background:#263445;color:#fff}.hub [aria-current]{color:#f8d28a;border-color:#e8bd70;background:#e8bd7010;border-radius:8px 8px 0 0}.hub svg{width:19px;height:19px;flex:none}@media(max-width:540px){.hub{font-size:13px;gap:2px}.hub a{flex:1;padding:10px 3px;gap:4px}.hub svg{width:16px}}@media print{.hub{display:none}}
 h1,h2{font-family:Georgia;margin:0;line-height:1.14}h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(25px,4vw,34px)}h3,small,.cap{display:block;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:#efc780;margin:0 0 6px}button,select{cursor:pointer;background:#192631;color:#eff5fa;border:1px solid #415362;border-radius:8px;padding:10px 14px;font:600 15px system-ui}button:hover,select:hover{border-color:#eacf94}button[aria-pressed=true]{background:#f0cd8e;color:#17212d;border-color:#f0cd8e}button:disabled{opacity:.35;cursor:default}.row,header,.item,.videos{display:flex;align-items:center;gap:7px}header{justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}select{flex:1;min-width:0}#choose{margin:0 0 22px}#call{border-left:4px solid #f4c059;background:#362d1d;color:#ffe299;padding:13px 17px;font-weight:650;border-radius:0 9px 9px 0;margin:14px 0 22px}.grid{display:grid;grid-template-columns:1.14fr 1fr;gap:26px;align-items:start}aside,details,.sheet{background:#16212b;border:1px solid #364754;border-radius:14px;padding:16px}aside{position:sticky;top:10px}.item{padding:10px 0;border-top:1px solid #2d3c47;align-items:flex-start;justify-content:space-between}.item:first-child{border:0}.spell{color:#80dff8;font-weight:800;text-decoration:none;font-size:17px}.spell:hover,.videos a:hover{text-decoration:underline}.note{color:#d5dfe6;font-size:15px;font-weight:400;margin-top:3px}.icons{display:flex;gap:3px;margin-top:2px}.icon{display:inline-flex;justify-content:center;align-items:center;width:23px;height:23px;border-radius:50%;color:white;border:1px solid #ffffff66;font-size:15px;font-weight:bold}.icon svg{width:68%;height:68%}.key{display:flex;gap:6px;align-items:center;font-size:13px;color:#ccdae1;flex-wrap:wrap;margin-bottom:18px}.key span{margin-right:8px}h3{margin-top:14px}aside h3{margin-top:0}.legend{font-size:13px;color:#cbdae3;display:flex;flex-wrap:wrap;gap:4px 11px}.legend b{margin-right:4px}#steps{flex-wrap:wrap;margin:10px 0}#steps button{flex:auto;padding:8px;font-size:14px}#room svg{width:100%;display:block;border-radius:10px}#caption{margin:10px 0;font-size:15px}.videos{flex-wrap:wrap;margin:14px 0 0}.videos a,details a{color:#98def1;font-size:14px;text-decoration:none}.videos a{border:1px solid #3b5361;border-radius:7px;padding:7px 10px;background:#14212c}details{margin:14px 0}summary{cursor:pointer;font-weight:bold;color:#ebd3a8}details p{margin:10px 0;font-size:15px}.sheet{background:#12192a;border-color:#97764a}.sheet h2{text-align:center;color:#ffdd88;font-size:26px;letter-spacing:.08em;margin-bottom:16px}.sheet .row{padding:14px;border:1px solid #a8864c;background:#1a2133;border-radius:10px;gap:13px;margin-top:10px}.sheet .icon{height:40px;width:40px;flex:none;border:2px solid #ffdb8c}.sheet strong{display:block;color:#ffda77;text-transform:uppercase}.muted{color:#a2b4c0;font-size:13px;margin-top:10px}
 @media(max-width:800px){.grid{grid-template-columns:1fr;gap:12px}aside{position:static}body{padding:14px}#choose button{padding:10px}select{font-size:14px;padding:10px 4px}.hub svg{display:none}.hub a{flex:1;padding:10px 2px;font-size:13px}.icon{width:20px;height:20px}.item{gap:4px}.icons{gap:2px}aside{padding:12px}}
+
+.film[aria-expanded=true]{background:#f0cd8e;color:#152333;border-color:#f0cd8e}
+.videos .film{font-size:14px;padding:8px 11px;color:#98def1}
+.videos .film[aria-expanded=true]{color:#152333}
+.raid-player{margin:12px 0;min-width:0}
+.raid-player iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;min-height:200px;border:0;border-radius:10px;background:#080e14}
+.raid-player button{display:block;margin:7px 0 0 auto;padding:6px 10px;font-size:14px}
+@media print{.raid-player{display:none}}
 </style>
 <div role="navigation" aria-label="WoW Forever" class="hub"><a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 3 5v6q0 6 9 11 9-5 9-11V5Z M12 6v11"/></svg>Barrow Deeps</a><a href="hyjal.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 20 12 3 22 20Z M8 10l4 3 4-3"/></svg>Hyjal Summit</a><a href="consumables.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 2h8M10 2v7L4 19q-1 3 2 3h12q3 0 2-3L14 9V2M7 14h10"/></svg>Consumable Calculator</a></div>
 <header><div><small>WoW Forever · 20 players</small><h1>Hyjal Summit</h1></div><div class="row"><button id="full">Full Guide</button><button id="quick">Quick Sheet</button></div></header>
@@ -1062,7 +1070,40 @@ $('room').innerHTML=map(i,j)
 $('caption').textContent=b.steps[j][1]
 $('legend').innerHTML=Object.entries({B:'Boss',T:'Tank',O:'Off-tank',H:'Heal',M:'Melee',R:'Ranged',A:i===6?'Stormwraith':i===8?'Other enemy':'Add',X:i===12?'Fixated':'Marked'}).filter(([k])=>plans[i][j].split('|')[0].includes(k)).map(([k,v])=>'<span><b style="color:'+ink[k]+'">'+k+'</b>'+v+'</span>').join('')+(plans[i][j].split('|')[1]?'<span>↗ '+(i===11?'Target only':i===8&&j===1?'Kite / target':i===10?'Switch target':'Movement')+'</span>':'')+(plans[i][j].split('|')[2]?'<span style="color:#ff9a89">◯ '+(i===11?'Brambles':'Hazard')+'</span>':'')
 }
+
+function videoButton(id,seconds,label){
+ return '<button type="button" class="film" data-video="'+id+'" data-start="'+seconds+'" aria-expanded="false">▶ '+label+'</button>'
+}
+function closeVideo(){
+ document.querySelector('.raid-player')?.remove()
+ document.querySelector('.film[aria-expanded="true"]')?.setAttribute('aria-expanded','false')
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button[data-video]')
+ if(!button)return
+ const wasOpen=button.getAttribute('aria-expanded')==='true'
+ closeVideo()
+ if(wasOpen)return
+ const player=document.createElement('div')
+ player.className='raid-player'
+ const frame=document.createElement('iframe')
+ frame.title=button.textContent.slice(2)+' on YouTube'
+ frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
+ frame.allowFullscreen=true
+ frame.referrerPolicy='strict-origin-when-cross-origin'
+ frame.src='https://www.youtube-nocookie.com/embed/'+button.dataset.video+'?start='+button.dataset.start+'&autoplay=1&playsinline=1&rel=0'
+ const close=document.createElement('button')
+ close.type='button'
+ close.textContent='Close video ×'
+ close.onclick=()=>{closeVideo();button.focus()}
+ player.append(frame,close)
+ button.parentElement.after(player)
+ button.setAttribute('aria-expanded','true')
+ if(frame.getBoundingClientRect().bottom>innerHeight || button.getBoundingClientRect().top<0)
+   button.parentElement.scrollIntoView({block:'start'})
+})
 function render(){
+closeVideo()
 let b=data[i]
 $('pick').selectedIndex=i;$('prev').disabled=!i;$('next').disabled=i===12
 $('full').setAttribute('aria-pressed',!short);$('quick').setAttribute('aria-pressed',short)
@@ -1070,7 +1111,7 @@ $('wing').textContent=wings[Math.ceil(i/3)]+' · '+(i+1)+' / 13'
 $('title').textContent=b.name;$('call').textContent=b.call
 $('skills').innerHTML=short?'<div class="sheet"><h2>QUICK SHEET</h2>'+b.quick.map((t,n)=>'<div class="row">'+badge('THMR'[n])+'<div><strong>'+roles['THMR'[n]]+'</strong>'+t+'</div></div>').join('')+'</div>':'<div class="key">'+[...'THD'].map(k=>badge(k)+'<span>'+roles[k]+'</span>').join('')+'</div>'+['Everyone must know','Good to know','Periphery · Don’t worry'].map((title,n)=>'<h3>'+title+'</h3>'+b.skills.filter(x=>x[0][0]=='!+-'[n]).map(([tag,name,note,num])=>'<div class="item"><div><a class="spell" target="_blank" rel="noopener" href="https://www.wowhead.com/forever/spell='+num+'"><strong>'+name+'</strong></a><div class="note">'+note+'</div></div><div class="icons">'+[...tag.slice(1)].map(badge).join('')+'</div></div>').join('')).join('')
 stage(0)
-$('links').innerHTML=b.times.map((t,n)=>{let [m,s]=t.split(':');return '<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+ids[n]+'&t='+(60*m+Number(s))+'s">▶ '+names[n]+' · '+t+'</a>'}).join('')
+$('links').innerHTML=b.times.map((t,n)=>{let [m,s]=t.split(':');return videoButton(ids[n],60*m+Number(s),names[n]+' · '+t)}).join('')
 $('compare').innerHTML=b.compare.map((x,n)=>'<p><strong>'+(['Shared plan',...names][n])+'</strong> · '+x+'</p>').join('')+'<div class="muted">Skook takes Undergrove first. Hozitojones starts in the Labyrinth, then takes Undergrove. Jampanos goes from the Labyrinth to Southern Peaks. All three finish at the Rootspire.</div>'
 }
 function go(n){i=n;location.hash=slug(data[i]);$('comparison').open=false;render()}
